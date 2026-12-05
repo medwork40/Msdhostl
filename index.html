@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob: 'unsafe-inline';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="description" id="metaDescTag" content="منصة MSD Host الاحترافية لاستضافة المواقع السريعة NVMe، السيرفرات السحابية VPS، وتسجيل الدومينات مع حماية 100% وشهادة SSL مجانية." />
+  <meta name="keywords" id="metaKeywordsTag" content="استضافة مواقع, دومين, سيرفر VPS, شهادة SSL, سحابة, MSD Host, انشاء موقع" />
+  <meta name="google-site-verification" id="metaGscTag" content="" />
+  <meta property="og:title" id="ogTitleTag" content="MSD HOST — استضافة مواقع، سيرفرات ودومينات محمية 100%" />
+  <meta property="og:description" id="ogDescTag" content="استضف موقعك، سيرفرك ودومينك الخاص مع حماية 100% وسرعة NVMe فائقة." />
+  <meta property="og:type" content="website" />
+  <title id="pageTitleTag">MSD HOST — Med Servers & Domains | استضافة مواقع، سيرفرات ودومينات محمية 100%</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Top Cyber Security Status Strip -->
+  <div class="top-shield-bar">
+    <div class="container top-shield-inner">
+      <div class="shield-live-pill">
+        <span class="pulse-dot"></span>
+        <span>WAF &amp; Anti-DDoS 2.4 Tbps: <strong>100% ACTIVE</strong></span>
+      </div>
+      <div class="top-right-meta" dir="ltr">
+        <span>TLS 1.3 Encrypted</span>
+        <span>•</span>
+        <span>SLA 99.99%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" id="msdBrandLogo" title="MSD HOST — Med Servers & Domains">
+        <div class="brand-emblem">
+          <svg viewBox="0 0 40 40" width="28" height="28" fill="none">
+            <path d="M20 3L6 9v10c0 9.4 6 17.6 14 20 8-2.4 14-10.6 14-20V9L20 3z" stroke="url(#msdGrad)" stroke-width="2.5" fill="rgba(14,165,233,0.12)"/>
+            <path d="M13 20l5 5 9-10" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="msdGrad" x1="0" y1="0" x2="40" y2="40">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#10b981"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-txt">
+          <strong id="publicBrandTitle">MSD HOST</strong>
+          <small id="publicBrandSub">Med Servers &amp; Domains</small>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#domains" data-i18n="nav.domains">الدومينات</a>
+        <a href="#hosting" data-i18n="nav.hosting">استضافة المواقع</a>
+        <a href="#servers" data-i18n="nav.servers">السيرفرات VPS</a>
+        <a href="#articles-section">المقالات والمدونة</a>
+        <a href="#about-section">من نحن</a>
+        <a href="#contact-section">اتصل بنا</a>
+        <a href="#client-portal" data-i18n="nav.portal">تتبع طلبك</a>
+      </nav>
+
+      <div class="nav-controls">
+        <!-- Currency Switcher (MAD / USD / EUR) -->
+        <select id="currencySelect" class="curr-select" aria-label="Currency">
+          <option value="MAD">MAD (د.م)</option>
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+        </select>
+
+        <!-- Language Switcher (AR / FR / EN) -->
+        <div class="lang-switcher" dir="ltr">
+          <button type="button" class="lang-btn active" data-lang="ar">AR</button>
+          <button type="button" class="lang-btn" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <!-- Cart Button -->
+        <button type="button" class="cart-trigger-btn" id="openCartBtn">
+          <span>🛒</span>
+          <span data-i18n="nav.cart">السلة</span>
+          <b class="cart-count" id="cartCountBadge">0</b>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO & REAL-TIME DOMAIN SEARCH -->
+  <section class="hero-section" id="domains">
+    <div class="hero-glow"></div>
+    <div class="container hero-inner">
+      <div class="hero-badge" data-i18n="hero.badge">
+        🛡️ حماية سيبرانية 100% • أقراص NVMe فائقة السرعة • تشغيل 99.99%
+      </div>
+
+      <h1 class="hero-title">
+        <span data-i18n="hero.titleStart">استضف موقعك، سيرفرك ودومينك الخاص مع</span>
+        <span class="grad-text" data-i18n="hero.titleBrand">MSD HOST</span>
+      </h1>
+
+      <p class="hero-subtitle" data-i18n="hero.subtitle">
+        منصة استضافة وسيرفرات سحابية وتسجيل نطاقات متكاملة (Med Servers &amp; Domains) — سرعة فائقة، درع حماية شامل ضد الهجمات، ولوحة تحكم ذكية لإدارة مواقعك بالكامل من مكان واحد.
+      </p>
+
+      <!-- Real-Time DNS Domain Availability Search Box -->
+      <div class="domain-search-card">
+        <form class="domain-search-form" id="domainSearchForm">
+          <div class="domain-inp-wrap" dir="ltr">
+            <span class="globe-ico">🌐</span>
+            <input
+              type="text"
+              id="domainSearchInput"
+              placeholder="mycompany.com / medproject.ma"
+              autocomplete="off"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" id="domainSearchBtn" data-i18n="hero.searchBtn">
+            🔍 فحص توفر الدومين
+          </button>
+        </form>
+
+        <!-- TLD Pricing Strip -->
+        <div class="tld-strip" id="tldStripContainer" dir="ltr"></div>
+
+        <!-- Live Domain Check Results Area -->
+        <div class="domain-results-box" id="domainResultsBox" hidden></div>
+      </div>
+
+      <!-- Trust Metrics Grid -->
+      <div class="hero-stats-grid">
+        <div class="stat-card">
+          <strong dir="ltr">99.99%</strong>
+          <span data-i18n="hero.statUptime">ضمان عمل السيرفرات</span>
+        </div>
+        <div class="stat-card">
+          <strong dir="ltr">100% WAF</strong>
+          <span data-i18n="hero.statShield">حماية شاملة ضد الاختراق و DDoS</span>
+        </div>
+        <div class="stat-card">
+          <strong dir="ltr">NVMe Gen4</strong>
+          <span data-i18n="hero.statSpeed">أقراص الجيل الرابع NVMe</span>
+        </div>
+        <div class="stat-card">
+          <strong dir="ltr">24/7 NOC</strong>
+          <span data-i18n="hero.statSupport">إدارة ودعم تقني مستمر</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEB HOSTING PLANS -->
+  <section class="section" id="hosting">
+    <div class="container">
+      <div class="section-head">
+        <span class="sec-badge" data-i18n="hosting.badge">⚡ استضافة مواقع احترافية</span>
+        <h2 class="sec-title" data-i18n="hosting.title">باقات استضافة المواقع المشتركة والسحابية</h2>
+        <p class="sec-sub" data-i18n="hosting.subtitle">
+          مثالية للمواقع التعريفية، المتاجر الإلكترونية، والشركات مع شهادة SSL مجانية ولوحة إدارة كاملة.
+        </p>
+      </div>
+
+      <div class="plans-grid" id="hostingPlansGrid"></div>
+    </div>
+  </section>
+
+  <!-- CLOUD VPS & DEDICATED SERVERS -->
+  <section class="section section-alt" id="servers">
+    <div class="container">
+      <div class="section-head">
+        <span class="sec-badge" data-i18n="servers.badge">🖥️ سيرفرات خاصة فائقة القوة</span>
+        <h2 class="sec-title" data-i18n="servers.title">السيرفرات السحابية VPS والسيرفرات الكاملة Dedicated</h2>
+        <p class="sec-sub" data-i18n="servers.subtitle">
+          موارد مخصصة 100%، صلاحية Root كاملة، عنوان IP خاص بك، وحماية عتادية 2.4 Tbps.
+        </p>
+      </div>
+
+      <div class="plans-grid" id="vpsPlansGrid"></div>
+    </div>
+  </section>
+
+  <!-- 100% CYBER SECURITY ARCHITECTURE -->
+  <section class="section" id="security">
+    <div class="container">
+      <div class="section-head">
+        <span class="sec-badge" data-i18n="security.badge">🔒 منظومة حماية 100%</span>
+        <h2 class="sec-title" data-i18n="security.title">حماية سيبرانية متعددة الطبقات لموقعك وسيرفرك</h2>
+        <p class="sec-sub" data-i18n="security.subtitle">
+          صممنا بنية MSD Host لتكون محصنة بالكامل ضد جميع الهجمات الإلكترونية ومحاولات الاختراق.
+        </p>
+      </div>
+
+      <div class="security-grid" id="securityCardsGrid"></div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE COMPLETE WEBSITE & SERVER MANAGEMENT PREVIEW -->
+  <section class="section section-alt" id="site-manager">
+    <div class="container">
+      <div class="manager-showcase">
+        <div class="manager-text-col">
+          <span class="sec-badge" data-i18n="managerPreview.badge">⚙️ إدارة كاملة للمواقع والسيرفرات</span>
+          <h2 class="sec-title" style="text-align:start;" data-i18n="managerPreview.title">
+            لوحة تحكم شاملة لإدارة موقعك بالكامل بضغطة زر
+          </h2>
+          <p class="sec-sub" style="text-align:start;margin-inline:0;" data-i18n="managerPreview.subtitle">
+            تحكم في الدومينات، الـ DNS، الملفات، قواعد البيانات، الإيميلات الرسمية، وشهادات الحماية من واجهة واحدة.
+          </p>
+          <ul class="manager-feat-list" id="managerFeatList"></ul>
+          <a href="#hosting" class="btn btn-primary" style="margin-top:18px;display:inline-flex;">
+            🚀 ابدأ مشروعك المحمي الآن
+          </a>
+        </div>
+
+        <!-- Live Interactive Server & Site Control Console Mockup -->
+        <div class="console-window" dir="ltr">
+          <div class="console-topbar">
+            <div class="win-dots"><i></i><i></i><i></i></div>
+            <span>MSD Cloud Control Center — v4.2 (100% Secured)</span>
+            <span class="badge-live">● LIVE</span>
+          </div>
+          <div class="console-body">
+            <div class="console-metrics">
+              <div class="c-metric">
+                <small>CPU AMD EPYC™</small>
+                <strong id="liveDemoCpu">18%</strong>
+                <div class="c-bar"><span id="liveDemoCpuBar" style="width:18%"></span></div>
+              </div>
+              <div class="c-metric">
+                <small>DDR5 ECC RAM</small>
+                <strong id="liveDemoRam">34%</strong>
+                <div class="c-bar"><span id="liveDemoRamBar" style="width:34%"></span></div>
+              </div>
+              <div class="c-metric">
+                <small>NVMe Gen4 I/O</small>
+                <strong>7,200 MB/s</strong>
+                <div class="c-bar"><span style="width:92%;background:#10b981;"></span></div>
+              </div>
+            </div>
+
+            <div class="console-tools-grid">
+              <div class="c-tool">🌐 DNS &amp; Domains</div>
+              <div class="c-tool">📁 File Manager</div>
+              <div class="c-tool">🗄️ MySQL / PostgreSQL</div>
+              <div class="c-tool">🔒 Auto-SSL TLS 1.3</div>
+              <div class="c-tool">🛡️ WAF Firewall 100%</div>
+              <div class="c-tool">📧 Business Emails</div>
+              <div class="c-tool">⚡ 1-Click WordPress</div>
+              <div class="c-tool">💾 Daily Backups</div>
+            </div>
+
+            <div class="console-terminal">
+              <code>$ msd-shield status --all-domains</code>
+              <code class="ok">[OK] SSL Certificate TLS 1.3 Valid &amp; Auto-Renewing</code>
+              <code class="ok">[OK] Anti-DDoS 2.4 Tbps &amp; AI WAF Shield: 0 Breaches</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENT SERVICE & ORDER TRACKER PORTAL -->
+  <section class="section" id="client-portal">
+    <div class="container">
+      <div class="portal-box">
+        <div class="section-head" style="margin-bottom:22px;">
+          <span class="sec-badge" data-i18n="portal.badge">🔎 منطقة العملاء وتتبع الخدمات</span>
+          <h2 class="sec-title" data-i18n="portal.title">تتبع حالة دومينك، استضافتك أو سيرفرك</h2>
+          <p class="sec-sub" data-i18n="portal.subtitle">
+            أدخل رقم الطلب (MSD-XXXXX) أو اسم الدومين أو رقم هاتفك لعرض حالة التفعيل والـ IP وحماية SSL.
+          </p>
+        </div>
+
+        <form class="portal-form" id="clientLookupForm">
+          <input type="text" id="clientLookupInput" required />
+          <button type="submit" class="btn btn-primary" data-i18n="portal.btn">فحص الحالة الآن</button>
+        </form>
+
+        <div id="clientLookupResults" class="portal-results"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CMS ARTICLES, STORIES & VIDEOS SECTION (SEO & AdSense Ready!) -->
+  <section class="section section-alt" id="articles-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="sec-badge">📝 المدونة والمحتوى المعرفي (CMS)</span>
+        <h2 class="sec-title">أحدث المقالات، الشروحات ودروس نجاح المواقع</h2>
+        <p class="sec-sub">محتوى احترافي متجدد يُدار بالكامل بدون أكواد برمجية من لوحة تحكم الإدارة مع مشاركة اجتماعية وتوافق تام مع محركات البحث SEO.</p>
+      </div>
+
+      <div class="plans-grid" id="cmsArticlesGrid"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT US & VISUAL TRUST SECTION -->
+  <section class="section" id="about-section">
+    <div class="container">
+      <div class="manager-split">
+        <div>
+          <span class="sec-badge">🏢 من نحن (About Us)</span>
+          <h2 class="sec-title">رؤيتنا وهويتنا في MSD HOST</h2>
+          <div id="publicAboutUsText" style="color:#cbd5e1;font-size:1.02rem;line-height:1.85;margin-bottom:22px;"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;" id="socialChannelsBar">
+            <a href="https://youtube.com/@msdhost" target="_blank" id="linkYoutube" class="btn btn-outline" style="border-color:rgba(239,68,68,0.5);color:#fca5a5;">▶️ قناتنا على YouTube</a>
+            <a href="https://tiktok.com/@msdhost" target="_blank" id="linkTiktok" class="btn btn-outline">🎵 حسابنا على TikTok</a>
+            <a href="https://instagram.com/msdhost" target="_blank" id="linkInstagram" class="btn btn-outline">📸 Instagram</a>
+          </div>
+        </div>
+
+        <!-- CONTACT US FORM SECTION -->
+        <div class="portal-box" id="contact-section" style="padding:28px;">
+          <span class="sec-badge">📩 اتصل بنا (Contact Us)</span>
+          <h3 style="font-size:1.35rem;margin:8px 0 6px;">تواصل مباشر مع إدارة المنصة</h3>
+          <p style="color:#94a3b8;font-size:0.88rem;margin-bottom:16px;">أرسل استفسارك أو طلبك التجاري وسيصل فوراً إلى صندوق رسائل الإدارة وإشعارات تيليجرام.</p>
+
+          <form id="publicContactForm" style="display:flex;flex-direction:column;gap:10px;">
+            <input type="text" id="contactSenderName" placeholder="الاسم الكامل *" required style="background:#070c18;border:1px solid rgba(56,189,248,0.25);border-radius:10px;padding:11px 14px;color:#fff;" />
+            <input type="email" id="contactSenderEmail" dir="ltr" placeholder="البريد الإلكتروني (your@email.com) *" required style="background:#070c18;border:1px solid rgba(56,189,248,0.25);border-radius:10px;padding:11px 14px;color:#fff;" />
+            <input type="text" id="contactSubject" placeholder="موضوع الرسالة" style="background:#070c18;border:1px solid rgba(56,189,248,0.25);border-radius:10px;padding:11px 14px;color:#fff;" />
+            <textarea id="contactMessageText" rows="4" placeholder="اكتب رسالتك أو استفسارك بالتفصيل هنا... *" required style="background:#070c18;border:1px solid rgba(56,189,248,0.25);border-radius:10px;padding:11px 14px;color:#fff;resize:vertical;"></textarea>
+            <button type="submit" class="btn btn-primary btn-block">📨 إرسال الرسالة الآن</button>
+            <div id="contactSuccessNote" hidden style="background:rgba(16,185,129,0.16);border:1px solid #10b981;color:#6ee7b7;padding:10px;border-radius:10px;text-align:center;font-size:0.86rem;font-weight:700;">
+              ✅ تم استلام رسالتك بنجاح! سنتواصل معك في أقرب وقت.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER WITH ADSENSE-COMPLIANT LEGAL PAGES & SOCIAL LINKS -->
+  <footer class="footer">
+    <div class="container footer-inner" style="flex-direction:column;gap:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;width:100%;flex-wrap:wrap;gap:16px;">
+        <div class="footer-brand">
+          <strong>MSD HOST — Med Servers &amp; Domains</strong>
+          <p data-i18n="footer.rights">
+            جميع الحقوق محفوظة © 2026 MSD HOST (Med Servers &amp; Domains) — استضافة، سيرفرات ودومينات محمية 100%.
+          </p>
+        </div>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:0.88rem;">
+          <a href="#about-section" style="color:#cbd5e1;text-decoration:none;">من نحن</a>
+          <a href="#contact-section" style="color:#cbd5e1;text-decoration:none;">اتصل بنا</a>
+          <button type="button" class="legal-open-btn" data-doc="privacy" style="background:none;border:none;color:#38bdf8;cursor:pointer;font-weight:700;font-size:0.88rem;">🔒 سياسة الخصوصية (Privacy Policy)</button>
+          <button type="button" class="legal-open-btn" data-doc="terms" style="background:none;border:none;color:#38bdf8;cursor:pointer;font-weight:700;font-size:0.88rem;">📜 شروط الاستخدام (Terms of Service)</button>
+          <a href="/sitemap.xml" target="_blank" style="color:#94a3b8;text-decoration:none;" dir="ltr">Sitemap.xml</a>
+        </div>
+      </div>
+
+      <div class="footer-badges" dir="ltr" style="width:100%;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.07);padding-top:14px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="f-pill">🔒 HTTPS SSL TLS 1.3</span>
+          <span class="f-pill">📱 100% Mobile-Friendly</span>
+          <span class="f-pill">⚡ Smart Caching Speed</span>
+          <span class="f-pill">☁️ 1B TB Hyper-Cloud</span>
+          <span class="f-pill">🤖 AI Business Agent</span>
+        </div>
+        <a href="./admin.html" class="f-pill" style="text-decoration:none;color:#38bdf8;border-color:rgba(56,189,248,0.45);">👔 بوابة الإدارة والمديرين</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: ARTICLE READER & SOCIAL SHARE -->
+  <div class="modal-backdrop" id="articleReaderModal" hidden>
+    <div class="modal-card" style="max-width:700px;text-align:start;max-height:88vh;overflow-y:auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span class="sec-badge" id="readerArtCategory">مقال</span>
+        <button type="button" class="close-btn" id="closeArticleReaderBtn">✕</button>
+      </div>
+      <h2 id="readerArtTitle" style="font-size:1.45rem;margin-bottom:10px;line-height:1.4;"></h2>
+      <div id="readerArtMeta" style="font-size:0.8rem;color:#94a3b8;margin-bottom:16px;"></div>
+      <div id="readerArtVideoBox" hidden style="margin-bottom:16px;"></div>
+      <div id="readerArtBody" style="color:#e2e8f0;line-height:1.9;font-size:0.98rem;margin-bottom:22px;"></div>
+
+      <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <strong style="font-size:0.86rem;color:#38bdf8;">📣 شارك المقال مع أصدقائك:</strong>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a id="shareArtWhatsapp" href="#" target="_blank" class="btn btn-whatsapp" style="padding:7px 14px;font-size:0.8rem;">واتساب</a>
+          <a id="shareArtFacebook" href="#" target="_blank" class="btn btn-outline" style="padding:7px 14px;font-size:0.8rem;">فيسبوك</a>
+          <a id="shareArtTwitter" href="#" target="_blank" class="btn btn-outline" style="padding:7px 14px;font-size:0.8rem;">X / تويتر</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LEGAL PAGES (PRIVACY POLICY & TERMS OF SERVICE FOR ADSENSE & CREDIBILITY) -->
+  <div class="modal-backdrop" id="legalDocModal" hidden>
+    <div class="modal-card" style="max-width:660px;text-align:start;max-height:86vh;overflow-y:auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 id="legalModalTitle" style="color:#38bdf8;">🔒 سياسة الخصوصية</h3>
+        <button type="button" class="close-btn" id="closeLegalModalBtn">✕</button>
+      </div>
+      <div id="legalModalBody" style="color:#cbd5e1;line-height:1.85;font-size:0.94rem;margin-bottom:18px;"></div>
+      <button type="button" class="btn btn-primary btn-block" id="okLegalModalBtn">قرأت ووافقت ✓</button>
+    </div>
+  </div>
+
+  <!-- FLOATING AI BUSINESS AGENT CONCIERGE (24/7 Smart Sales & Domain Assistant) -->
+  <button type="button" id="aiAgentFab" style="position:fixed;bottom:22px;inset-inline-end:22px;z-index:1800;background:linear-gradient(135deg,#0284c7,#10b981);color:#fff;border:none;border-radius:99px;padding:13px 20px;font-weight:900;font-size:0.92rem;cursor:pointer;box-shadow:0 14px 35px rgba(2,132,199,0.5);display:flex;align-items:center;gap:8px;">
+    <span>🤖</span>
+    <span>وكيل الأعمال الذكي (AI)</span>
+  </button>
+
+  <div id="aiAgentDrawer" hidden style="position:fixed;bottom:84px;inset-inline-end:22px;z-index:1900;width:min(370px,calc(100vw - 32px));background:#0c1424;border:1px solid rgba(56,189,248,0.45);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,0.75);overflow:hidden;display:flex;flex-direction:column;">
+    <div style="padding:14px 16px;background:linear-gradient(135deg,#07223d,#0c1424);border-bottom:1px solid rgba(56,189,248,0.2);display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <strong style="color:#38bdf8;font-size:0.95rem;">🤖 وكيل أعمال MSD HOST الذكي</strong>
+        <div style="font-size:0.74rem;color:#6ee7b7;">● متصل 24/7 • فحص دومينات ومبيعات ذكية</div>
+      </div>
+      <button type="button" id="closeAiAgentBtn" class="close-btn" style="width:30px;height:30px;">✕</button>
+    </div>
+
+    <div id="aiChatMessages" style="padding:14px;height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;font-size:0.86rem;">
+      <div style="background:#131f36;border:1px solid rgba(56,189,248,0.22);padding:11px 13px;border-radius:14px;color:#e2e8f0;line-height:1.6;">
+        مرحباً بك! أنا <b>وكيل الأعمال بالذكاء الاصطناعي</b> في منصة <b>MSD HOST</b> (بسعة سحابية مرنة حتى 1,000,000,000 TB).<br/>
+        اكتب لي أي دومين لفحصه فوراً (مثل <code>myshop.ma</code>) أو اسألني عن أفضل استضافة وسيرفر لمشروعك!
+      </div>
+    </div>
+
+    <div style="padding:8px 12px;display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,0.06);">
+      <button type="button" class="ai-quick-chip" data-msg="ما هي أسعار الباقات والسيرفرات؟" style="background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#bae6fd;border-radius:99px;padding:4px 10px;font-size:0.74rem;cursor:pointer;">💰 الأسعار والباقات</button>
+      <button type="button" class="ai-quick-chip" data-msg="أخبرني عن السحابة الفائقة 1 بليون تيرا" style="background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.3);color:#a7f3d0;border-radius:99px;padding:4px 10px;font-size:0.74rem;cursor:pointer;">☁️ سحابة 1B TB</button>
+      <button type="button" class="ai-quick-chip" data-msg="فحص دومين msdproject.com" style="background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#bae6fd;border-radius:99px;padding:4px 10px;font-size:0.74rem;cursor:pointer;">🌐 فحص دومين</button>
+    </div>
+
+    <form id="aiPublicForm" style="display:flex;gap:8px;padding:10px 12px;background:#070c17;border-top:1px solid rgba(56,189,248,0.2);">
+      <input type="text" id="aiPublicInput" placeholder="اكتب سؤالك أو اسم الدومين..." style="flex:1;background:#0e172a;border:1px solid rgba(56,189,248,0.3);border-radius:10px;padding:9px 12px;color:#fff;font-size:0.86rem;" required />
+      <button type="submit" class="btn btn-primary" style="padding:9px 14px;">إرسال</button>
+    </form>
+  </div>
+
+  <!-- CHECKOUT & PROVISIONING DRAWER -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden>
+    <aside class="cart-drawer">
+      <div class="cart-head">
+        <h3 data-i18n="cart.title">سلة الخدمات المختارة</h3>
+        <button type="button" class="close-btn" id="closeCartBtn">✕</button>
+      </div>
+
+      <div class="cart-items" id="cartItemsList"></div>
+
+      <div class="cart-foot">
+        <div class="cart-total-row">
+          <span data-i18n="cart.total">المجموع الإجمالي:</span>
+          <strong id="cartTotalDisplay">0 MAD</strong>
+        </div>
+
+        <div class="cart-field">
+          <label data-i18n="cart.domainLabel">الدومين المراد ربطه بالاستضافة / السيرفر *</label>
+          <input type="text" id="checkoutDomainInput" dir="ltr" placeholder="mycompany.com" required />
+        </div>
+
+        <div class="cart-field">
+          <label data-i18n="cart.datacenterLabel">موقع السيرفر المفضل (Data Center)</label>
+          <select id="checkoutServerNodeSelect" dir="ltr"></select>
+        </div>
+
+        <div class="cart-field">
+          <input type="text" id="checkoutNameInput" required />
+        </div>
+        <div class="cart-field">
+          <input type="email" id="checkoutEmailInput" dir="ltr" />
+        </div>
+        <div class="cart-field">
+          <input type="tel" id="checkoutPhoneInput" dir="ltr" required />
+        </div>
+
+        <div class="cart-error" id="checkoutErrorMsg" hidden></div>
+
+        <div class="cart-actions">
+          <button type="button" class="btn btn-primary btn-block" id="submitOrderDirectBtn" data-i18n="cart.submitDirect">
+            🚀 تأكيد وتفعيل الطلب الآن
+          </button>
+          <button type="button" class="btn btn-whatsapp btn-block" id="submitOrderWhatsappBtn" data-i18n="cart.submitWhatsapp">
+            💬 إتمام الطلب عبر واتساب
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ORDER CONFIRMATION CERTIFICATE MODAL -->
+  <div class="modal-backdrop" id="orderSuccessModal" hidden>
+    <div class="modal-card">
+      <div class="modal-badge-ok">🛡️ 100% SECURED PROVISIONING</div>
+      <h3 id="orderSuccessTitle" data-i18n="cart.orderSuccessTitle">🎉 تم تسجيل طلبك في MSD Host بنجاح!</h3>
+      <div class="order-summary-cert" id="orderCertBox"></div>
+      <button type="button" class="btn btn-primary btn-block" id="closeOrderModalBtn">تم، حفظت رقم الطلب ✓</button>
+    </div>
+  </div>
+
+  <div class="toast" id="msdToast" hidden></div>
+
+  <script src="./standalone-api.js"></script>
+  <script src="./translations.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

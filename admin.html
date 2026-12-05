@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MSD HOST — لوحة التحكم السحابية وإدارة المواقع والسيرفرات (100% Secured)</title>
+  <link rel="stylesheet" href="./admin.css" />
+</head>
+<body>
+  <!-- ADMIN SECURE LOGIN GATE -->
+  <div class="login-gate" id="loginGate">
+    <form class="login-card" id="adminLoginForm">
+      <div class="login-shield">🛡️</div>
+      <h2>MSD HOST — مركز القيادة السحابي</h2>
+      <p>بوابة مشفرة 100% لإدارة المواقع، السيرفرات، الدومينات وطلبات العملاء</p>
+
+      <div class="field">
+        <label>اسم مستخدم المدير</label>
+        <input type="text" id="loginUsername" dir="ltr" value="admin" required />
+      </div>
+      <div class="field">
+        <label>كلمة المرور المشفرة</label>
+        <input type="password" id="loginPassword" dir="ltr" placeholder="••••••••" required />
+      </div>
+
+      <div class="login-err" id="loginErrorBox" hidden></div>
+
+      <button type="submit" class="btn btn-primary btn-block">🔐 دخول آمن للوحة الإدارة</button>
+      <a href="./index.html" class="back-link">← العودة لواجهة موقع MSD Host</a>
+    </form>
+  </div>
+
+  <!-- MAIN CLOUD CONTROL DASHBOARD -->
+  <div class="adm-layout" id="admLayout" hidden>
+    <aside class="adm-sidebar">
+      <div class="adm-brand">
+        <span class="adm-ico">🛡️</span>
+        <div>
+          <strong>MSD HOST</strong>
+          <small id="currentRoleBadge">المالك الأعلى (Owner)</small>
+        </div>
+      </div>
+
+      <nav class="adm-nav">
+        <button type="button" class="adm-tab active" data-tab="overview">📊 نظرة عامة والمداخيل</button>
+        <button type="button" class="adm-tab" data-tab="aiagent">🤖 وكيل أعمالي الذكي (AI)</button>
+        <button type="button" class="adm-tab" data-tab="clouddrive">☁️ سحابتي 1,000,000,000 TB <b id="badgeCloud">1</b></button>
+        <button type="button" class="adm-tab" data-tab="staff" id="navTabStaff">👔 تعيين وإدارة المديرين <b id="badgeStaff">0</b></button>
+        <button type="button" class="adm-tab" data-tab="cms">📝 إدارة المقالات والصفحات (CMS) <b id="badgeCms">2</b></button>
+        <button type="button" class="adm-tab" data-tab="seo">📈 السيو وأدوات جوجل والهوية</button>
+        <button type="button" class="adm-tab" data-tab="builder">🏗️ منشئ واستضافة مواقعي 100% <b id="badgeBuilder">1</b></button>
+        <button type="button" class="adm-tab" data-tab="sites">🌐 إدارة المواقع والدومينات <b id="badgeSites">0</b></button>
+        <button type="button" class="adm-tab" data-tab="servers">🖥️ عقد السيرفرات (Nodes) <b id="badgeNodes">0</b></button>
+        <button type="button" class="adm-tab" data-tab="orders">📦 طلبات العملاء والتفعيل <b id="badgeOrders">0</b></button>
+        <button type="button" class="adm-tab" data-tab="catalog" id="navTabCatalog">💰 تعديل الباقات والأسعار</button>
+        <button type="button" class="adm-tab" data-tab="security" id="navTabSecurity">👑 ملكيتي 100% والحماية</button>
+      </nav>
+
+      <div class="adm-side-foot">
+        <a href="./index.html" target="_blank" class="btn btn-outline btn-block">🌐 معاينة الموقع العام</a>
+        <button type="button" class="btn btn-danger btn-block" id="logoutBtn" style="margin-top:8px;">تسجيل الخروج الآمن</button>
+      </div>
+    </aside>
+
+    <main class="adm-main">
+      <header class="adm-topbar">
+        <h1 id="admPageTitle">📊 نظرة عامة والمداخيل الحية</h1>
+        <div class="adm-status-pill" dir="ltr">
+          <span class="dot-ok"></span>
+          <span>WAF + TLS 1.3 + Anti-DDoS: 100% PROTECTED</span>
+        </div>
+      </header>
+
+      <!-- TAB 1: OVERVIEW -->
+      <section class="tab-pane active" id="pane-overview">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span>المواقع والدومينات المُدارة</span>
+            <strong id="kpiSites">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span>عقد السيرفرات النشطة</span>
+            <strong id="kpiNodes">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span>طلبات بانتظار التفعيل</span>
+            <strong id="kpiPending" style="color:#f59e0b;">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span>إجمالي المبيعات (MAD)</span>
+            <strong id="kpiRevenue" style="color:#10b981;">0 MAD</strong>
+          </div>
+          <div class="kpi-card">
+            <span>هجمات تم صدها (WAF)</span>
+            <strong id="kpiBlocked" style="color:#38bdf8;">0</strong>
+          </div>
+        </div>
+
+        <div class="panel-box" style="margin-top:22px;">
+          <h3>🛡️ آخر عمليات النظام وسجل الأمان الفوري</h3>
+          <div id="overviewLogsBox" class="logs-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB: EXECUTIVE AI BUSINESS AGENT -->
+      <section class="tab-pane" id="pane-aiagent" hidden>
+        <div class="panel-box" style="border-color:rgba(16,185,129,0.5);">
+          <div class="panel-head-row">
+            <div>
+              <h3>🤖 وكيل أعمالك التنفيذي بالذكاء الاصطناعي (MSD Executive AI Agent)</h3>
+              <p class="muted">يدير موقعك نيابةً عنك 24/7: يفعل طلبات الزبائن، ينشئ المواقع بأمر صوتي/كتابي، يرد على العملاء في الموقع العام، ويفحص السيرفرات!</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="toggleAutoPilotBtn">🤖 الوضع التلقائي (Auto-Pilot): إيقاف</button>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <button type="button" class="btn btn-outline btn-sm ai-adm-quick" data-cmd="أعطني تقرير الأعمال والمداخيل الكامل">📊 تقرير الأعمال والمداخيل</button>
+            <button type="button" class="btn btn-outline btn-sm ai-adm-quick" data-cmd="فعل جميع الطلبات المعلقة الآن">⚡ تفعيل كل الطلبات المعلقة</button>
+            <button type="button" class="btn btn-outline btn-sm ai-adm-quick" data-cmd="انشئ موقع شركة عقارات احترافي">🏗️ إنشاء ونشر موقع جديد بالذكاء الاصطناعي</button>
+            <button type="button" class="btn btn-outline btn-sm ai-adm-quick" data-cmd="فحص وتسريع السيرفرات وتأمين الحماية">🛡️ فحص وتسريع السيرفرات 100%</button>
+          </div>
+
+          <div id="aiExecLog" style="background:#050914;border:1px solid var(--border);border-radius:14px;padding:16px;height:310px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;margin-bottom:14px;">
+            <div class="edit-mini-card" style="border-color:rgba(56,189,248,0.4);">
+              <strong style="color:#38bdf8;">🤖 وكيل الأعمال الذكي:</strong>
+              <p style="margin-top:6px;font-size:0.9rem;">مرحباً سيدي المدير! أنا وكيل أعمالك التنفيذي في <b>MSD HOST</b>. اكتب لي أي أمر بالأسفل أو اضغط أحد الأزرار السريعة لأقوم بتنفيذه فوراً على المنصة!</p>
+            </div>
+          </div>
+
+          <form id="aiExecForm" style="display:flex;gap:10px;">
+            <input type="text" id="aiExecInput" placeholder="اكتب أمرك للوكيل الذكي (مثال: فعل جميع الطلبات / انشئ موقع متجر / تفعيل الوضع التلقائي)..." style="flex:1;background:#060a14;border:1px solid var(--cyan);border-radius:12px;padding:12px 16px;color:#fff;font-size:0.94rem;" required />
+            <button type="submit" class="btn btn-primary">🚀 نفّذ الأمر</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB: 1 BILLION TB HYPER-SCALE CLOUD STORAGE VAULT -->
+      <section class="tab-pane" id="pane-clouddrive" hidden>
+        <div class="panel-box">
+          <div class="panel-head-row">
+            <div>
+              <h3>☁️ سحابتك السيادية فائقة السعة — 1,000,000,000 TB (1 Yottabyte Virtual Elastic Pool)</h3>
+              <p class="muted">مساحة تخزين سحابية افتراضية مرنة للمشاريع والملفات والنسخ الاحتياطية مع خزنة ملفات محلية وسحابية مشفرة وربط عقد تخزين غير محدودة (S3 / R2 / Backblaze / VPS).</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <label class="btn btn-primary" style="cursor:pointer;">
+                ☁️ + رفع وحفظ ملفات في سحابتي
+                <input type="file" id="cloudVaultFileInput" multiple hidden />
+              </label>
+            </div>
+          </div>
+
+          <div class="kpi-grid" style="margin-bottom:18px;">
+            <div class="kpi-card">
+              <span>السعة الافتراضية المخصصة للنظام</span>
+              <strong style="color:#38bdf8;font-size:1.3rem;" dir="ltr">1,000,000,000 TB</strong>
+            </div>
+            <div class="kpi-card">
+              <span>الملفات المحفوظة في الخزنة</span>
+              <strong id="cloudFilesCountStat">1</strong>
+            </div>
+            <div class="kpi-card">
+              <span>الحجم الفعلي المستخدم حالياً</span>
+              <strong id="cloudUsedSizeStat" style="color:#10b981;" dir="ltr">2.4 KB</strong>
+            </div>
+            <div class="kpi-card">
+              <span>تشفير الخزنة السحابية</span>
+              <strong style="color:#6ee7b7;font-size:1.15rem;">AES / SHA-256 Active</strong>
+            </div>
+          </div>
+
+          <div class="edit-mini-card" style="margin-bottom:18px;">
+            <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:6px;">
+              <span>مؤشر السعة السحابية المرنة (Hyper-Scale Elastic Pool)</span>
+              <strong style="color:#6ee7b7;" dir="ltr">99.999999% Free of 1,000,000,000 TB</strong>
+            </div>
+            <div class="bar-line" style="height:10px;"><span style="width:2%;background:linear-gradient(90deg,#0284c7,#10b981);"></span></div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="adm-table">
+              <thead>
+                <tr>
+                  <th>اسم الملف</th>
+                  <th>المجلد السحابي</th>
+                  <th>الحجم</th>
+                  <th>رُفع بواسطة</th>
+                  <th>التاريخ</th>
+                  <th>تحميل / حذف</th>
+                </tr>
+              </thead>
+              <tbody id="cloudFilesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: APPOINT & MANAGE DIRECTORS / STAFF (OWNER EXCLUSIVE) -->
+      <section class="tab-pane" id="pane-staff" hidden>
+        <div class="sec-two-col">
+          <form class="panel-box" id="appointStaffForm">
+            <h3>👔 تعيين مدير جديد في المنصة</h3>
+            <p class="muted" style="margin-bottom:14px;">أنت المالك الأعلى للموقع؛ يمكنك تعيين مديرين أو مساعدين باسم مستخدم وكلمة مرور خاصة بهم وتحديد صلاحياتهم بدقة!</p>
+
+            <div class="field">
+              <label>الاسم الكامل للمدير *</label>
+              <input type="text" id="staffFullName" placeholder="مثال: أحمد — مدير المبيعات" required />
+            </div>
+            <div class="field">
+              <label>اسم المستخدم للدخول (Username) *</label>
+              <input type="text" id="staffUsername" dir="ltr" placeholder="manager1" required />
+            </div>
+            <div class="field">
+              <label>كلمة المرور الخاصة بالمدير (6 أحرف فأكثر) *</label>
+              <input type="password" id="staffPassword" dir="ltr" placeholder="••••••••" required />
+            </div>
+            <div class="field">
+              <label>الرتبة / المنصب الإداري</label>
+              <select id="staffRoleSelect">
+                <option value="general_manager">مدير عام تنفيذي (General Manager)</option>
+                <option value="sales_manager">مدير الطلبات والعملاء (Sales &amp; Orders)</option>
+                <option value="tech_director">مدير السيرفرات والمواقع (Tech Director)</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">✅ تعيين المدير وتفعيل حسابه فوراً</button>
+          </form>
+
+          <div class="panel-box">
+            <h3>👥 قائمة المديرين المعيّنين حالياً</h3>
+            <p class="muted" style="margin-bottom:14px;">يستطيع أي مدير معيّن الدخول من نفس صفحة الإدارة <code>admin.html</code> بحسابه الخاص، ويمكنك إيقافه أو حذفه في أي لحظة.</p>
+            <div id="staffListContainer" class="logs-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: NO-CODE CMS (ARTICLES, LEGAL PAGES FOR ADSENSE & CONTACT MESSAGES) -->
+      <section class="tab-pane" id="pane-cms" hidden>
+        <div class="sec-two-col">
+          <form class="panel-box" id="cmsArticleForm">
+            <h3>📝 نشر أو تعديل مقال / قصة / فيديو (نظام إدارة المحتوى CMS)</h3>
+            <p class="muted" style="margin-bottom:14px;">انشر مقالاتك بضغطة زر بدون أي كود برمجي — تدعم العناوين الفرعية والكلمات المفتاحية للسيو وروابط الفيديو!</p>
+
+            <input type="hidden" id="cmsArtId" />
+            <div class="field">
+              <label>عنوان المقال الرئيسي (H1) *</label>
+              <input type="text" id="cmsArtTitle" placeholder="مثال: كيف تبني موقعاً ناجحاً يتصدر نتائج جوجل؟" required />
+            </div>
+            <div class="tld-edit-grid" style="margin-bottom:12px;">
+              <div class="field" style="margin-bottom:0;">
+                <label>التصنيف</label>
+                <input type="text" id="cmsArtCategory" value="شروحات ومقالات" />
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label>أيقونة بارزة</label>
+                <input type="text" id="cmsArtEmoji" value="🚀" />
+              </div>
+            </div>
+            <div class="field">
+              <label>وصف مختصر جذاب (Meta Summary)</label>
+              <input type="text" id="cmsArtSummary" placeholder="ملخص يظهر في بطاقة المقال ومحركات البحث..." />
+            </div>
+            <div class="field">
+              <label>رابط فيديو يوتيوب / تيك توك مرفق (اختياري)</label>
+              <input type="url" id="cmsArtVideo" dir="ltr" placeholder="https://youtube.com/watch?v=..." />
+            </div>
+            <div class="field">
+              <label>الكلمات المفتاحية للمقال (SEO Keywords)</label>
+              <input type="text" id="cmsArtKeywords" placeholder="استضافة, سيو, دومين, ربح من المواقع" />
+            </div>
+            <div class="field">
+              <label>محتوى المقال الكامل *</label>
+              <textarea id="cmsArtContent" rows="7" placeholder="اكتب محتوى المقال هنا... (استخدم ### للعناوين الفرعية و **للنص العريض**)" required style="width:100%;background:#060a14;border:1px solid var(--border);border-radius:10px;padding:11px;color:#fff;line-height:1.7;resize:vertical;"></textarea>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="submit" class="btn btn-primary" style="flex:1;">🚀 نشر / حفظ المقال فوراً</button>
+              <button type="button" class="btn btn-outline" id="resetCmsFormBtn">جديد +</button>
+            </div>
+          </form>
+
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            <div class="panel-box">
+              <h3>📚 المقالات المنشورة في موقعك</h3>
+              <div id="cmsAdminArticlesList" class="logs-list"></div>
+            </div>
+
+            <div class="panel-box">
+              <h3>📩 رسائل الزوار من صفحة «اتصل بنا»</h3>
+              <div id="cmsContactInboxList" class="logs-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Legal & Credibility Pages Editor (AdSense Ready!) -->
+        <form class="panel-box" id="legalPagesForm" style="margin-top:20px;">
+          <h3>📜 تحرير الصفحات التعريفية والقانونية (من نحن • سياسة الخصوصية • شروط الاستخدام — جاهزة لـ Google AdSense)</h3>
+          <div class="tld-edit-grid" style="margin-top:12px;">
+            <div class="field">
+              <label>🏢 صفحة «من نحن» (About Us)</label>
+              <textarea id="editAboutUs" rows="5" style="width:100%;background:#060a14;border:1px solid var(--border);border-radius:10px;padding:10px;color:#fff;"></textarea>
+            </div>
+            <div class="field">
+              <label>🔒 «سياسة الخصوصية» (Privacy Policy)</label>
+              <textarea id="editPrivacyPolicy" rows="5" style="width:100%;background:#060a14;border:1px solid var(--border);border-radius:10px;padding:10px;color:#fff;"></textarea>
+            </div>
+            <div class="field">
+              <label>⚖️ «شروط الاستخدام» (Terms of Service)</label>
+              <textarea id="editTermsService" rows="5" style="width:100%;background:#060a14;border:1px solid var(--border);border-radius:10px;padding:10px;color:#fff;"></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="margin-top:10px;">💾 حفظ جميع الصفحات القانونية والتعريفية</button>
+        </form>
+      </section>
+
+      <!-- TAB: SEO, GOOGLE TOOLS, SOCIAL CHANNELS & VISUAL IDENTITY -->
+      <section class="tab-pane" id="pane-seo" hidden>
+        <form class="panel-box" id="seoAndIdentityForm">
+          <h3>📈 تحسين محركات البحث (SEO)، أدوات Google، الهوية البصرية والتواصل الاجتماعي</h3>
+          <p class="muted" style="margin-bottom:18px;">كل إعداد هنا ينعكس تلقائياً على وسوم الموقع (Meta Tags)، سرعة الكاش، ألوان الهوية، وروابط قنواتك!</p>
+
+          <div class="sec-two-col">
+            <div class="edit-mini-card">
+              <h4 style="color:#38bdf8;margin-bottom:10px;">1. السيو الداخلي (On-Page SEO)</h4>
+              <div class="field">
+                <label>عنوان الموقع في محرك بحث جوجل (SEO Title)</label>
+                <input type="text" id="seoTitleInp" required />
+              </div>
+              <div class="field">
+                <label>الوصف التعريفي للموقع (Meta Description)</label>
+                <textarea id="seoDescInp" rows="3" style="width:100%;background:#060a14;border:1px solid var(--border);border-radius:10px;padding:10px;color:#fff;"></textarea>
+              </div>
+              <div class="field">
+                <label>الكلمات المفتاحية الرئيسية (Keywords)</label>
+                <input type="text" id="seoKeywordsInp" />
+              </div>
+            </div>
+
+            <div class="edit-mini-card">
+              <h4 style="color:#10b981;margin-bottom:10px;">2. الربط بأدوات Google المجانية</h4>
+              <div class="field">
+                <label>معرّف إحصائيات جوجل (Google Analytics Measurement ID)</label>
+                <input type="text" id="gaIdInp" dir="ltr" placeholder="G-XXXXXXXXXX" />
+              </div>
+              <div class="field">
+                <label>كود توثيق مشرفي المواقع (Google Search Console Verification)</label>
+                <input type="text" id="gscCodeInp" dir="ltr" placeholder="google-site-verification code" />
+              </div>
+              <div style="display:flex;gap:8px;margin-top:10px;">
+                <a href="./sitemap.xml" target="_blank" class="btn btn-outline btn-sm" style="flex:1;">🗺️ معاينة Sitemap.xml</a>
+                <a href="./robots.txt" target="_blank" class="btn btn-outline btn-sm" style="flex:1;">🤖 معاينة Robots.txt</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="sec-two-col" style="margin-top:16px;">
+            <div class="edit-mini-card">
+              <h4 style="color:#f59e0b;margin-bottom:10px;">3. روابط قنواتك ومنصات التواصل (YouTube &amp; TikTok)</h4>
+              <div class="field">
+                <label>رابط قناتك على YouTube</label>
+                <input type="url" id="socialYoutubeInp" dir="ltr" placeholder="https://youtube.com/@yourchannel" />
+              </div>
+              <div class="field">
+                <label>رابط حسابك على TikTok</label>
+                <input type="url" id="socialTiktokInp" dir="ltr" placeholder="https://tiktok.com/@yourchannel" />
+              </div>
+              <div class="field">
+                <label>رابط حساب Instagram</label>
+                <input type="url" id="socialInstaInp" dir="ltr" placeholder="https://instagram.com/yourchannel" />
+              </div>
+            </div>
+
+            <div class="edit-mini-card">
+              <h4 style="color:#a78bfa;margin-bottom:10px;">4. الهوية البصرية وسرعة التحميل (UI/UX &amp; Speed)</h4>
+              <div class="tld-edit-grid">
+                <div class="field">
+                  <label>اللون الأساسي للموقع</label>
+                  <input type="color" id="themePrimaryInp" value="#38bdf8" style="height:44px;padding:4px;" />
+                </div>
+                <div class="field">
+                  <label>اللون الثانوي المميز</label>
+                  <input type="color" id="themeAccentInp" value="#10b981" style="height:44px;padding:4px;" />
+                </div>
+              </div>
+              <p class="muted" style="font-size:0.8rem;margin-top:6px;">⚡ ذاكرة التخزين المؤقت السريعة (Smart Caching) وتوافق شاشات الجوال (Mobile-Friendly 100%) مفعّلان تلقائياً.</p>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" style="margin-top:18px;">💾 حفظ وتطبيق إعدادات السيو، جوجل والهوية البصرية فوراً</button>
+        </form>
+      </section>
+
+      <!-- TAB 1B: REAL SOVEREIGN WEBSITE BUILDER & FILE HOSTING STUDIO -->
+      <section class="tab-pane" id="pane-builder" hidden>
+        <div class="panel-box">
+          <div class="panel-head-row">
+            <div>
+              <h3>🏗️ استوديو إنشاء واستضافة مواقعك الخاصة 100% (MSD Sovereign Web Studio)</h3>
+              <p class="muted">أنشئ مواقع حقيقية بملفاتك الخاصة (شركة، متجر، بورتفوليو، صفحة هبوط)، عدّل الكود أو اختر قالباً جاهزاً، وانشرها فوراً برابط حي مستقل أو حمّلها كملف خاص بك!</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="newBuilderSiteBtn">+ إنشاء موقع جديد من الصفر</button>
+              <label class="btn btn-outline" style="cursor:pointer;">
+                📂 رفع ملف HTML من جهازي
+                <input type="file" id="uploadHtmlFileInput" accept=".html,.htm" hidden />
+              </label>
+            </div>
+          </div>
+
+          <!-- Hosted Websites List -->
+          <div class="nodes-grid" id="hostedWebsitesCards" style="margin-bottom:22px;"></div>
+
+          <!-- Live Code & Visual Preview Editor -->
+          <div class="edit-mini-card" style="padding:18px;border-color:rgba(56,189,248,0.45);">
+            <div class="panel-head-row" style="margin-bottom:12px;">
+              <h4 style="color:#38bdf8;" id="builderEditorHeading">✏️ محرر الموقع المباشر والمعاينة الحية</h4>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm tpl-btn" data-tpl="agency">🎨 قالب شركة / وكالة</button>
+                <button type="button" class="btn btn-outline btn-sm tpl-btn" data-tpl="store">🛍️ قالب متجر منتجات</button>
+                <button type="button" class="btn btn-outline btn-sm tpl-btn" data-tpl="personal">👤 قالب موقع شخصي</button>
+              </div>
+            </div>
+
+            <input type="hidden" id="builderSiteId" />
+            <div class="tld-edit-grid" style="margin-bottom:12px;">
+              <div class="field" style="margin-bottom:0;">
+                <label>عنوان الموقع (Title)</label>
+                <input type="text" id="builderTitle" placeholder="موقعي الرسمي الخاص" />
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label>الرابط المختصر على استضافتك (Slug)</label>
+                <input type="text" id="builderSlug" dir="ltr" placeholder="my-brand" />
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label>الدومين المرتبط (Domain)</label>
+                <input type="text" id="builderDomain" dir="ltr" placeholder="mybrand.com" />
+              </div>
+            </div>
+
+            <div class="sec-two-col">
+              <div>
+                <label style="display:block;font-size:0.82rem;color:#cbd5e1;margin-bottom:6px;font-weight:700;">💻 كود الموقع الكامل (HTML / CSS / JS — ملكك 100%)</label>
+                <textarea id="builderHtmlCode" dir="ltr" style="width:100%;height:340px;background:#04070f;color:#38bdf8;border:1px solid var(--border);border-radius:12px;padding:12px;font-family:monospace;font-size:0.84rem;line-height:1.5;resize:vertical;"></textarea>
+              </div>
+              <div>
+                <label style="display:block;font-size:0.82rem;color:#cbd5e1;margin-bottom:6px;font-weight:700;">👁️ معاينة فورية للموقع كما يراه الزوار</label>
+                <iframe id="builderLivePreview" sandbox="allow-scripts" style="width:100%;height:340px;background:#fff;border:1px solid var(--border);border-radius:12px;"></iframe>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+              <button type="button" class="btn btn-primary" id="savePublishBuilderBtn">🚀 حفظ ونشر الموقع فوراً على استضافتي</button>
+              <a href="./site.html?s=my-company" target="_blank" class="btn btn-outline" id="openLiveSiteLink">🌐 فتح الرابط الحي للموقع ↗</a>
+              <button type="button" class="btn btn-outline" id="downloadSingleSiteBtn">⬇️ تحميل ملف الموقع (.html)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: COMPLETE WEBSITE & DOMAIN MANAGER -->
+      <section class="tab-pane" id="pane-sites" hidden>
+        <div class="panel-box">
+          <div class="panel-head-row">
+            <div>
+              <h3>🌐 مدير المواقع والدومينات الشامل (Website &amp; Domain Manager)</h3>
+              <p class="muted">أضف مواقعك الخاصة أو مواقع عملائك، واربطها بالسيرفر وفعل شهادة SSL وجدار WAF بضغطة زر.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="openAddSiteBtn">+ إضافة واستضافة موقع جديد</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="adm-table">
+              <thead>
+                <tr>
+                  <th>الدومين (Domain)</th>
+                  <th>المالك / المشروع</th>
+                  <th>السيرفر والـ IP</th>
+                  <th>SSL &amp; WAF</th>
+                  <th>المساحة</th>
+                  <th>الحالة</th>
+                  <th>تحكم كامل</th>
+                </tr>
+              </thead>
+              <tbody id="sitesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SERVER NODES -->
+      <section class="tab-pane" id="pane-servers" hidden>
+        <div class="panel-box">
+          <div class="panel-head-row">
+            <div>
+              <h3>🖥️ إدارة السيرفرات السحابية والعتادية (Server Nodes)</h3>
+              <p class="muted">مراقبة المعالج CPU، الرام RAM، أقراص NVMe، وإعادة تشغيل الخدمات أو إضافة سيرفر جديد.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="openAddNodeBtn">+ ربط سيرفر جديد</button>
+          </div>
+
+          <div class="nodes-grid" id="serverNodesGrid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: CLIENT ORDERS -->
+      <section class="tab-pane" id="pane-orders" hidden>
+        <div class="panel-box">
+          <h3>📦 طلبات الاستضافة، السيرفرات والدومينات</h3>
+          <p class="muted" style="margin-bottom:14px;">عند الضغط على «⚡ تفعيل وإنشاء الموقع» يقوم النظام تلقائياً بتفعيل الطلب وإضافة الدومين إلى المواقع المُدارة مع شهادة SSL!</p>
+          <div class="table-wrap">
+            <table class="adm-table">
+              <thead>
+                <tr>
+                  <th>رقم الطلب</th>
+                  <th>العميل</th>
+                  <th>الدومين والسيرفر</th>
+                  <th>الخدمات المطلوبة</th>
+                  <th>المبلغ</th>
+                  <th>الحالة</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: CATALOG & PRICING EDITOR -->
+      <section class="tab-pane" id="pane-catalog" hidden>
+        <div class="panel-box">
+          <h3>💰 تعديل أسعار الدومينات وباقات الاستضافة والسيرفرات</h3>
+          <p class="muted" style="margin-bottom:16px;">أي تعديل تحفظه هنا ينعكس فوراً في الموقع العام بجميع اللغات والعملات (MAD / USD / EUR).</p>
+
+          <h4 style="margin-bottom:10px;color:#38bdf8;">1. أسعار امتدادات الدومينات السنوية (بالدرهم MAD)</h4>
+          <div class="tld-edit-grid" id="adminTldEditor"></div>
+
+          <h4 style="margin:22px 0 10px;color:#38bdf8;">2. أسعار باقات الاستضافة الشهرية (MAD)</h4>
+          <div class="tld-edit-grid" id="adminHostingEditor"></div>
+
+          <h4 style="margin:22px 0 10px;color:#38bdf8;">3. أسعار السيرفرات VPS / Dedicated الشهرية (MAD)</h4>
+          <div class="tld-edit-grid" id="adminVpsEditor"></div>
+
+          <button type="button" class="btn btn-primary" id="saveCatalogBtn" style="margin-top:20px;">💾 حفظ ونشر جميع الأسعار والباقات</button>
+        </div>
+      </section>
+
+      <!-- TAB 6: 100% SECURITY SHIELD, TELEGRAM BOT & ADMIN CREDENTIALS -->
+      <section class="tab-pane" id="pane-security" hidden>
+        <div class="sec-two-col">
+          <form class="panel-box" id="platformSettingsForm">
+            <h3>🛡️ إعدادات المنصة ودرع الحماية وإشعارات Telegram</h3>
+
+            <div class="field">
+              <label>اسم المنصة الرسمي</label>
+              <input type="text" id="setBrandName" required />
+            </div>
+            <div class="field">
+              <label>الوصف المختصر تحت الشعار</label>
+              <input type="text" id="setBrandSubtitle" required />
+            </div>
+            <div class="field">
+              <label>رقم واتساب الإدارة لاستقبال الطلبات (بدون +)</label>
+              <input type="text" id="setWhatsapp" dir="ltr" required />
+            </div>
+
+            <hr style="border-color:rgba(255,255,255,0.08);margin:16px 0;" />
+            <h4 style="color:#38bdf8;margin-bottom:8px;">✈️ ربط بوت تيليجرام لإشعارات الطلبات الفورية</h4>
+            <div class="field">
+              <label>Telegram Bot Token</label>
+              <input type="text" id="setTgToken" dir="ltr" placeholder="123456789:AAH..." />
+            </div>
+            <div class="field">
+              <label>Telegram Chat ID</label>
+              <div style="display:flex;gap:8px;">
+                <input type="text" id="setTgChatId" dir="ltr" style="flex:1;" />
+                <button type="button" class="btn btn-outline" id="detectTgBtn">🔍 جلب تلقائي</button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" style="margin-top:14px;">💾 حفظ إعدادات المنصة والحماية</button>
+          </form>
+
+          <form class="panel-box" id="credentialsForm">
+            <h3>🔐 خزنة تشفير حساب المدير (SHA-256 Vault)</h3>
+            <p class="muted" style="margin-bottom:14px;">يتم تشفير كلمة المرور بخوارزمية SHA-256 مع حظر تلقائي لمحاولات التخمين (Brute-Force Shield).</p>
+
+            <div class="field">
+              <label>اسم المستخدم الجديد</label>
+              <input type="text" id="credUsername" dir="ltr" required />
+            </div>
+            <div class="field">
+              <label>كلمة المرور الحالية *</label>
+              <input type="password" id="credCurrentPass" dir="ltr" required />
+            </div>
+            <div class="field">
+              <label>كلمة المرور الجديدة (6 أحرف أو أكثر)</label>
+              <input type="password" id="credNewPass" dir="ltr" placeholder="اتركها فارغة إن لم ترد تغييرها" />
+            </div>
+
+            <button type="submit" class="btn btn-outline btn-block" style="margin-top:14px;">🔒 تحديث وتشفير بيانات الدخول</button>
+          </form>
+        </div>
+
+        <!-- 100% SOVEREIGN OWNERSHIP CENTER -->
+        <div class="panel-box" style="margin-top:22px;border-color:rgba(16,185,129,0.5);">
+          <h3>👑 مركز الملكية السيادية المستقلة 100% (Sovereign Ownership &amp; Custom Domain Hub)</h3>
+          <p class="muted" style="margin-bottom:16px;">هذا المركز يضمن أن مشروع <strong>MSD HOST</strong> ملكك وحدك 100%: يمكنك توليد خزنة سحابية خاصة بك وحدك، وتصدير/استيراد قاعدة البيانات الكاملة، وتوليد ملف الدومين المخصص (CNAME) بضغطة زر.</p>
+
+          <div class="tld-edit-grid">
+            <div class="edit-mini-card">
+              <strong style="color:#6ee7b7;">1. 🔑 توليد خزنة سحابية خاصة بك 100%</strong>
+              <p class="muted" style="margin:6px 0 12px;font-size:0.8rem;">ينشئ مفتاح تشفير سحابي جديد ومسار تخزين معزول خاص بك وحدك لنقل جميع بياناتك إليه فوراً.</p>
+              <button type="button" class="btn btn-primary btn-sm btn-block" id="genPrivateVaultBtn">🛡️ توليد وتفعيل خزنتي السحابية الخاصة</button>
+              <small id="vaultStatusNote" class="muted" dir="ltr" style="display:block;margin-top:6px;font-size:0.74rem;"></small>
+            </div>
+
+            <div class="edit-mini-card">
+              <strong style="color:#38bdf8;">2. 💾 نسخ احتياطي واستعادة كاملة (JSON)</strong>
+              <p class="muted" style="margin:6px 0 12px;font-size:0.8rem;">احتفظ بنسخة كاملة من جميع مواقعك، عملائك، إعداداتك وأسعارك على جهازك الشخصي متى شئت.</p>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn btn-outline btn-sm" id="exportFullDbBtn" style="flex:1;">⬇️ تحميل نسخة كاملة</button>
+                <label class="btn btn-outline btn-sm" style="flex:1;cursor:pointer;">
+                  ⬆️ استعادة نسخة
+                  <input type="file" id="importFullDbInput" accept=".json" hidden />
+                </label>
+              </div>
+            </div>
+
+            <div class="edit-mini-card">
+              <strong style="color:#f59e0b;">3. 🌐 ربط دومينك الرسمي المملوك 100%</strong>
+              <p class="muted" style="margin:6px 0 8px;font-size:0.8rem;">اكتب دومينك الخاص (مثل <code>msdhost.com</code>) لتوليد ملف <code>CNAME</code> وسجلات الـ DNS الرسمية:</p>
+              <div style="display:flex;gap:6px;">
+                <input type="text" id="customDomainGenInput" dir="ltr" placeholder="msdhost.com" style="flex:1;background:#060a14;border:1px solid var(--border);color:#fff;padding:6px 10px;border-radius:8px;" />
+                <button type="button" class="btn btn-primary btn-sm" id="downloadCnameBtn">ملف CNAME</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: ADD NEW MANAGED WEBSITE -->
+  <div class="modal-backdrop" id="addSiteModal" hidden>
+    <form class="modal-box" id="addSiteForm">
+      <h3>🌐 إضافة واستضافة موقع / دومين جديد</h3>
+      <div class="field">
+        <label>اسم الدومين (Domain Name) *</label>
+        <input type="text" id="newSiteDomain" dir="ltr" placeholder="mywebsite.com" required />
+      </div>
+      <div class="field">
+        <label>اسم المالك أو المشروع</label>
+        <input type="text" id="newSiteOwner" placeholder="مشروع خاص / عميل" required />
+      </div>
+      <div class="field">
+        <label>الباقة المخصصة</label>
+        <input type="text" id="newSitePlan" value="Business Pro NVMe" required />
+      </div>
+      <div class="field">
+        <label>عقدة السيرفر المستضيف</label>
+        <select id="newSiteNode" dir="ltr"></select>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px;">
+        <button type="submit" class="btn btn-primary" style="flex:1;">🚀 إنشاء وتأمين الموقع (SSL+WAF)</button>
+        <button type="button" class="btn btn-outline" id="closeSiteModalBtn">إلغاء</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- MODAL: ADD NEW SERVER NODE -->
+  <div class="modal-backdrop" id="addNodeModal" hidden>
+    <form class="modal-box" id="addNodeForm">
+      <h3>🖥️ ربط عقدة سيرفر سحابي جديدة</h3>
+      <div class="field">
+        <label>اسم السيرفر (Hostname) *</label>
+        <input type="text" id="newNodeName" dir="ltr" placeholder="EU-Paris-NVMe-03" required />
+      </div>
+      <div class="field">
+        <label>الموقع الجغرافي (بالعربية)</label>
+        <input type="text" id="newNodeLocAr" placeholder="فرنسا — باريس" required />
+      </div>
+      <div class="field">
+        <label>عنوان IPv4 الخاص بالسيرفر *</label>
+        <input type="text" id="newNodeIp" dir="ltr" placeholder="51.158.102.44" required />
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px;">
+        <button type="submit" class="btn btn-primary" style="flex:1;">🛡️ ربط وتفعيل الحماية</button>
+        <button type="button" class="btn btn-outline" id="closeNodeModalBtn">إلغاء</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- MODAL: SITE DNS & CONTROL INSPECTOR -->
+  <div class="modal-backdrop" id="siteControlModal" hidden>
+    <div class="modal-box" style="max-width:560px;">
+      <h3 id="ctrlModalTitle" dir="ltr">🌐 Control Panel</h3>
+      <div id="ctrlModalBody" style="margin:14px 0;display:flex;flex-direction:column;gap:10px;"></div>
+      <button type="button" class="btn btn-primary btn-block" id="closeCtrlModalBtn">إغلاق لوحة الموقع ✓</button>
+    </div>
+  </div>
+
+  <div class="adm-toast" id="admToast" hidden></div>
+
+  <script src="./standalone-api.js"></script>
+  <script src="./admin.js"></script>
+</body>
+</html>
